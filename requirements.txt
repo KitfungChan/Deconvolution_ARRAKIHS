@@ -1,0 +1,12 @@
+# Versions used for the paper (Python 3, CUDA GPU)
+torch>=2.5
+diffusers==0.35.2
+deepinv==0.4.0
+numpy
+scipy>=1.14
+astropy>=6.1
+patchify
+tqdm
+matplotlib
+# Evaluation additionally needs GNU Astronomy Utilities (gnuastro) >= 0.24, e.g.
+#   conda install -c conda-forge gnuastro
