@@ -81,19 +81,6 @@ GNUASTRO_BIN=/path/to/gnuastro/bin DATA_DIR=data WORK_DIR=outputs \
 
 Results are written to `outputs/<BAND>/gnuastro/`. `confusion-limit-normalized.fits` holds the nearest-neighbour histograms. Its header keys `CNLGT`, `CNLOBS`, `CNLDEC` and `CNLDECTR` hold the median nearest-neighbour distance (arcsec) for the GT, observed, deconvolved and matched-deconvolved catalogues. CFITSIO treats parentheses in paths as special syntax, so keep the data in directories without `(`/`)`.
 
-## Band-specific settings
-
-Set in `common.py` (`BANDS`):
-
-| Band | ZP | template gain | edge-ringing donors (percentile) | mock source σ (pix) | source-ringing gain |
-|---|---|---|---|---|---|
-| VIS1 | 26.848 | 1.8 | < 20 | 1.0–1.5 | U(1, 2) |
-| VIS2 | 28.238 | 1.8 | < 30 | 1.0–1.5 | 1 |
-| NIR1 | 27.696 | 2.0 | < 90 | 1.0–2.3 | U(1, 2) |
-| NIR2 | 27.453 | 2.0 | < 50 | 1.0–2.5 | U(1, 2) |
-
-The template gain and the percentile were tuned by eye per band, so that the template prediction matches the real ringing in the `--plot` check figure.
-
 ## Notes
 
 - `prepare_data.py` runs LSR in batches (`--batch-size 64`). The `deepinv` solver uses one stopping criterion for the whole batch, so results differ from patch-by-patch LSR at the ~1% level. Use `--batch-size 1` to reproduce the patch-by-patch training pairs exactly (slower).
