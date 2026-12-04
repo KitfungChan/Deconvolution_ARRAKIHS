@@ -221,3 +221,11 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Data and products of this project
+data/
+outputs/
+*.npy
+*.pth
+*.fits
+htc/logs/
